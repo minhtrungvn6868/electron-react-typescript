@@ -1,73 +1,100 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# My App
 
-Currently, two official plugins are available:
+Ứng dụng desktop sử dụng Electron, React, TypeScript và Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Cấu trúc dự án
 
-## React Compiler
+- `src/react/`: Mã nguồn React frontend
+- `src/electron/`, `main.electron.ts`: Mã nguồn Electron main process
+- `src/preload.ts`: Preload script cho Electron
+- `public/`: Tài nguyên tĩnh
+- `dist/`: Thư mục build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+| Lệnh                | Mô tả                                    |
+|---------------------|-------------------------------------------|
+| `npm run dev:react` | Chạy Vite dev server cho React frontend   |
+| `npm run dev:electron` | Biên dịch Electron main process ở chế độ watch |
+| `npm run start`     | Khởi động ứng dụng Electron (dev/prod)    |
+| `npm run build:react` | Build React frontend                     |
+| `npm run build:preload` | Build preload script                    |
+| `npm run build`     | Build toàn bộ project (React + preload)   |
+| `npm run lint`      | Kiểm tra code với ESLint                  |
+| `npm run preview`   | Xem thử build React                       |
+| `npm run package`   | Đóng gói app với electron-builder         |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Cài đặt
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Phát triển
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Chạy frontend React:
+   ```bash
+   npm run dev:react
+   ```
+2. Biên dịch main process Electron:
+   ```bash
+   npm run dev:electron
+   ```
+3. Mở ứng dụng Electron:
+   ```bash
+   npm run start
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Build & Đóng gói
+
+Build toàn bộ project:
+```bash
+npm run build
 ```
+
+Đóng gói app (tạo file cài đặt):
+```bash
+npm run package
+```
+
+## Phụ thuộc chính
+
+**dependencies:**
+
+- react
+- react-dom
+
+**devDependencies:**
+
+- electron
+- electron-builder
+- typescript
+- vite
+- @vitejs/plugin-react
+- eslint và các plugin liên quan
+
+## Cấu hình build electron-builder
+
+```json
+"build": {
+  "appId": "com.example.yourapp",
+  "productName": "YourApp",
+  "files": [
+    { "from": "dist/react", "to": ".", "filter": ["assets/**/*","index.html"] },
+    "main.electron.ts",
+    "package.json"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "assets"
+  }
+}
+```
+
+## Tham khảo
+
+- [Electron](https://www.electronjs.org/)
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+
