@@ -5,7 +5,7 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: false, // Prevents Vite from deleting old files in dist
     lib: {
-      entry: "src-electron/preload.ts",
+      entry: "src/preload.ts",
       formats: ["cjs"],
       fileName: () => "preload.js"
     },
